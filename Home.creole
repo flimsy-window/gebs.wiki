@@ -1,0 +1,7 @@
+The spawner is split into 2 classes; the parent BulletSpawner and child RadialBulletSpawner.
+The parent class is primarily helper functions and is in control of the bullet pool, whereas the RBS has all the primary logic for that spawner type.
+
+h1. Editor Properties:
+* **Visual** : enables _draw updates
+* **bullet_res [required]** : a bullet resource containing; bullet scene, speed, etc
+* **local_bullets** : allows bullets positions to be updated with the spawn points rather than being shot, overrides bullet speed to 0, disabling allows bullets to be shot with an updated direction
