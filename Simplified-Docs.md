@@ -40,3 +40,8 @@ The spawner stores a reference of all bullets it's allotted, and doesn't communi
     * ZeroToSign: randomize bullet angle from current value to 0 (-150, 0) or (20, 0)
     * FullRange: randomize from bullet angle to negative bullet angle (-150, 150)
 - global_bullet_angle: override all spawn point to face same direction relative to bullet angle
+
+# Notes:
+* When using the _draw helper, spawn points and directions are calculates every frame. Normally they are only calculated when a property changed, to increase performance.
+* This wasn't designed for handling Touhou level of bullets. It should be able to handle ~3500 simple bullets before significant frame drops (depending on hardware), but for comfort, I prefer to stay around 1000 - 1500 if I even need that many for a pattern. If more bullets are required, a good starting optimization would be to remove bullets from the scene tree and control them directly from the bullet container and physics server.
+
