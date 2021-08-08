@@ -1,11 +1,9 @@
 # Description
-The spawner is split into 2 classes; the parent BulletSpawner and child RadialBulletSpawner.\
-The bullet spawner is split into 2 classes; 
+The spawner is comprised of 2 important nodes; the spawner and bullet container.
+* The spawner calculates all of the positional information for the bullet.
+* The bullet container stores the bullet node in the SceneTree, handles pooling, and acts as the physics body for all child bullets.
 
-    - BulletSpawner [Parent]: helper functions and handles the bullet pool
-    - RadialBulletSpawner [Inherited]: handles all spawner_type specific logic
-
-The spawner itself is an Area2D and all bullets are child CollisionShapes/Sprites.
+The spawner stores a reference of all bullets it's allotted, and doesn't communicate with the bullet container outside of initial setup.
 
 # Editor Properties:
 - visual: enable _draw updates
